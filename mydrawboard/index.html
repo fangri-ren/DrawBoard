@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyDrawBoard - 电子黑板</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div class="brandText">
+            <div class="title">MyDrawBoard</div>
+            <div class="subtitle">仿真电子黑板</div>
+          </div>
+        </div>
+
+        <div class="controls" role="group" aria-label="画笔控制">
+          <div class="segmented" role="group" aria-label="工具">
+            <button id="toolPen" class="segBtn isActive" type="button">画笔</button>
+            <button id="toolEraser" class="segBtn" type="button">橡皮</button>
+          </div>
+
+          <label class="field">
+            <span class="label">颜色</span>
+            <input id="color" type="color" value="#111827" />
+          </label>
+
+          <label class="field">
+            <span class="label">粗细</span>
+            <input id="size" type="range" min="1" max="40" value="6" />
+            <span id="sizeValue" class="value" aria-live="polite">6</span>
+          </label>
+
+          <div class="actions">
+            <button id="undo" type="button">撤销</button>
+            <button id="redo" type="button">重做</button>
+            <button id="clear" type="button" class="danger">清空</button>
+            <button id="export" type="button" class="primary">导出 PNG</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="stage">
+        <div class="boardWrap" role="application" aria-label="绘图区域">
+          <canvas id="board" width="1400" height="800"></canvas>
+          <div class="hint" id="hint">
+            支持鼠标/触控笔/手指绘制；按住拖动即可书写。<span class="kbd">Ctrl</span>+<span class="kbd">Z</span> 撤销，<span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">Z</span> 重做。
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>导出会包含白色背景（适合打印/分享）。</span>
+        <span class="dot">·</span>
+        <span>本地运行：直接双击打开 `index.html` 即可。</span>
+      </footer>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
